@@ -1,0 +1,192 @@
+:root {
+  --agro-dark: #032212;
+  --agro-forest: #064e3b;
+  --agro-emerald: #047857;
+  --agro-sand: #efe9dc;
+  --agro-cream: #f8f4eb;
+  --agro-amber: #b45309;
+  --agro-gold: #d97706;
+  --agro-slate: #1e293b;
+}
+
+body {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  background-color: var(--agro-sand);
+  color: var(--agro-slate);
+  letter-spacing: 0.01em;
+}
+
+/* Distinct Dark Forest Navbar */
+.agro-navbar {
+  background: linear-gradient(135deg, #02180c 0%, #032212 55%, #064e3b 100%);
+  border-bottom: 2px solid var(--agro-gold);
+}
+
+.agro-navbar .nav-link {
+  color: #f8f4eb !important;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.agro-navbar .nav-link:hover {
+  background-color: rgba(217, 119, 6, 0.22);
+  color: #fde68a !important;
+}
+
+/* Hero with real farm imagery + dark forest overlay */
+.agro-hero {
+  background: linear-gradient(115deg, rgba(2, 24, 12, 0.92) 0%, rgba(6, 78, 59, 0.82) 60%, rgba(180, 83, 9, 0.58) 100%),
+    url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80")
+      center/cover no-repeat;
+  border-radius: 22px;
+  color: #f8f4eb;
+  box-shadow: 0 22px 48px rgba(3, 34, 18, 0.32);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+/* Complementary Cream/Sand Card Surfaces instead of stark white */
+.agro-surface {
+  background-color: var(--agro-cream);
+  border: 1px solid rgba(6, 78, 59, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(30, 41, 59, 0.08);
+}
+
+/* 3D Interactive Perspective Cards */
+.card-3d-wrapper {
+  perspective: 1100px;
+}
+
+.card-3d {
+  border: 1px solid rgba(6, 78, 59, 0.16);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--agro-cream);
+  box-shadow: 0 12px 28px rgba(3, 34, 18, 0.1);
+  transition: transform 0.2s ease-out, box-shadow 0.25s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  box-shadow: 0 26px 52px rgba(3, 34, 18, 0.22);
+  border-color: var(--agro-gold);
+}
+
+.card-3d-depth {
+  transform: translateZ(16px);
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 210px;
+  background: #dfd7c5;
+}
+
+.product-img {
+  height: 210px;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+.card-3d:hover .product-img {
+  transform: scale(1.07);
+}
+
+.seller-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--agro-forest);
+}
+
+.seller-avatar-lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--agro-gold);
+}
+
+.seller-avatar-fallback {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--agro-dark);
+  color: #f8f4eb;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-3d-tile {
+  background: rgba(3, 34, 18, 0.65);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  transition: transform 0.25s ease;
+}
+
+.floating-3d-tile:hover {
+  transform: translateY(-6px) rotateX(4deg) rotateY(-4deg);
+}
+
+/* Styled Non-Generic Forms */
+.agro-form-card {
+  background: var(--agro-cream);
+  border: 1px solid rgba(6, 78, 59, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(3, 34, 18, 0.14);
+}
+
+.agro-form-header {
+  background: linear-gradient(135deg, #02180c 0%, #064e3b 100%);
+  color: #f8f4eb;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 3px solid var(--agro-gold);
+}
+
+.agro-input {
+  background-color: #fdfbf7 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 0.85rem !important;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+.agro-input:focus {
+  border-color: var(--agro-forest) !important;
+  box-shadow: 0 0 0 0.2rem rgba(6, 78, 59, 0.2) !important;
+}
+
+.btn-agro-primary {
+  background-color: var(--agro-dark);
+  color: #f8f4eb;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-agro-primary:hover {
+  background-color: var(--agro-forest);
+  color: #ffffff;
+}
+
+.btn-agro-amber {
+  background-color: var(--agro-gold);
+  color: #032212;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-agro-amber:hover {
+  background-color: var(--agro-amber);
+  color: #ffffff;
+}
