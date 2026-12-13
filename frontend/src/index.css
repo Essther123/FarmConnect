@@ -322,3 +322,6 @@ body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
 .ai-product-pill:hover { background: #f59e0b; color: #14261f; }
 [data-theme="light"] .ai-answer-card, body.light-theme .ai-answer-card, .light-theme .ai-answer-card { background: #f0fdf4; color: #0f172a; }
 [data-theme="light"] .ai-product-pill, body.light-theme .ai-product-pill, .light-theme .ai-product-pill { background: #fef3c7; color: #92400e; }
+
+[data-theme="light"] .agro-navbar .btn-outline-warning { color: #fbbf24 !important; border-color: #fbbf24 !important; }
+[data-theme="light"] .agro-navbar .btn-outline-warning:hover { color: #0a2e1d !important; background: #fbbf24 !important; }
