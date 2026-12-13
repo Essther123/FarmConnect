@@ -37,8 +37,8 @@ export default function LoginPage() {
               }}
             >
               <div className="d-flex align-items-center gap-2">
-                <img src="/logo.svg" alt="AgroConnect" width="32" height="32" />
-                <span className="fw-bold fs-5">AgroConnect</span>
+                <img src="/logo.svg" alt="FarmConnect" width="32" height="32" />
+                <span className="fw-bold fs-5">FarmConnect</span>
               </div>
               <div>
                 <h4 className="fw-bold">Welcome Back</h4>
@@ -50,7 +50,7 @@ export default function LoginPage() {
 
             <div className="col-md-7 p-4 p-md-5">
               <h3 className="fw-bold mb-1" style={{ color: "#032212" }}>Account Login</h3>
-              <p className="text-muted small mb-4">Enter your AgroConnect username and password</p>
+              <p className="text-muted small mb-4">Enter your FarmConnect username and password</p>
               {error && <div className="alert alert-danger py-2">{error}</div>}
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
@@ -80,7 +80,7 @@ export default function LoginPage() {
                 </button>
               </form>
               <p className="text-muted small mt-4 mb-0 text-center">
-                New to AgroConnect?{" "}
+                New to FarmConnect?{" "}
                 <Link to="/signup" className="fw-bold" style={{ color: "#b45309" }}>
                   Create an account
                 </Link>

@@ -50,7 +50,7 @@ class DarajaClient:
         raw = f"{self.shortcode}{self.passkey}{timestamp}"
         return base64.b64encode(raw.encode("utf-8")).decode("utf-8")
 
-    def stk_push(self, phone_number: str, amount: int, account_reference: str, description: str = "AgroConnect Order"):
+    def stk_push(self, phone_number: str, amount: int, account_reference: str, description: str = "FarmConnect Order"):
         if not self.is_configured():
             return {
                 "simulated": True,

@@ -1,3 +1,4 @@
+import re
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -17,6 +18,10 @@ class StkPushView(APIView):
         phone_number = request.data.get("phone_number")
         order = get_object_or_404(Order, id=order_id, buyer=request.user)
         phone = phone_number or order.phone_number
+        digits = re.sub(r"\D", "", str(phone or ""))
+        local = "0" + digits[3:] if digits.startswith("254") else ("0" + digits if digits.startswith(("7", "1")) else digits)
+        if re.match(r"^0(73|78|10|75[0-6])", local):
+            return Response({"detail": "Airtel numbers cannot use M-Pesa STK Push. Switch to Airtel Money (Pesapal) or enter a Safaricom number."}, status=status.HTTP_400_BAD_REQUEST)
 
         client = DarajaClient()
         try:

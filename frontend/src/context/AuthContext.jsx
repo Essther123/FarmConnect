@@ -5,15 +5,15 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("user");
+    const saved = sessionStorage.getItem("user");
     return saved ? JSON.parse(saved) : null;
   });
 
   const login = async (username, password) => {
     const { data } = await api.post("/auth/login/", { username, password });
-    localStorage.setItem("access_token", data.access);
-    localStorage.setItem("refresh_token", data.refresh);
-    localStorage.setItem("user", JSON.stringify(data.user));
+    sessionStorage.setItem("access_token", data.access);
+    sessionStorage.setItem("refresh_token", data.refresh);
+    sessionStorage.setItem("user", JSON.stringify(data.user));
     setUser(data.user);
     return data.user;
   };
@@ -27,22 +27,22 @@ export function AuthProvider({ children }) {
 
   const refreshProfile = async () => {
     const { data } = await api.get("/auth/profile/");
-    localStorage.setItem("user", JSON.stringify(data));
+    sessionStorage.setItem("user", JSON.stringify(data));
     setUser(data);
     return data;
   };
 
   const updateProfile = async (formData) => {
     const { data } = await api.patch("/auth/profile/", formData);
-    localStorage.setItem("user", JSON.stringify(data));
+    sessionStorage.setItem("user", JSON.stringify(data));
     setUser(data);
     return data;
   };
 
   const logout = () => {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("access_token");
+    sessionStorage.removeItem("refresh_token");
+    sessionStorage.removeItem("user");
     setUser(null);
   };
 

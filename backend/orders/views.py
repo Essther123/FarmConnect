@@ -1,3 +1,6 @@
+from decimal import Decimal
+from django.conf import settings
+from django.core.mail import send_mail
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, status, viewsets
@@ -25,7 +28,7 @@ class CartView(APIView):
         cart = self._get_cart(request.user)
         product_id = request.data.get("product_id")
         quantity = int(request.data.get("quantity", 1))
-        product = get_object_or_404(Product, id=product_id, is_available=True)
+        product = get_object_or_404(Product, id=product_id)
 
         if quantity < 1:
             return Response({"detail": "Quantity must be at least 1."}, status=status.HTTP_400_BAD_REQUEST)
@@ -59,8 +62,41 @@ class CartView(APIView):
         if item_id:
             CartItem.objects.filter(id=item_id, cart=cart).delete()
         else:
-            cart.items.all().delete()
+            _notify_vendors(order)
+        cart.items.all().delete()
         return Response(CartSerializer(cart).data)
+
+
+
+def _notify_vendors(order):
+    from .sms import send_sms
+    nl = chr(10)
+    vendor_items = {}
+    for item in order.items.select_related("product__farmer"):
+        farmer = item.product.farmer if item.product else None
+        if farmer:
+            vendor_items.setdefault(farmer, []).append(item)
+    for farmer, items in vendor_items.items():
+        lines = nl.join(f"- {i.product_name} x {i.quantity} (KES {i.unit_price})" for i in items)
+        if farmer.email:
+            send_mail(
+                subject=f"FarmConnect: New Order #{order.id}",
+                message=f"Hello {farmer.username},{nl}{nl}You have a new order (#{order.id}) from {order.buyer.username}:{nl}{lines}{nl}{nl}Delivery: {order.delivery_address}{nl}Buyer Phone: {order.phone_number}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[farmer.email],
+                fail_silently=True,
+            )
+        if farmer.phone_number:
+            summary = ", ".join(f"{i.product_name} x{i.quantity}" for i in items)
+            sms_text = (
+                f"FarmConnect: New Order #{order.id} ({summary}). "
+                f"Buyer: {order.phone_number}, Loc: {order.delivery_address}. "
+                f"Total KES {order.total_amount}."
+            )
+            try:
+                send_sms(farmer.phone_number, sms_text)
+            except Exception as exc:
+                print(f"[SMS ERROR] {exc}")
 
 
 class OrderViewSet(viewsets.ModelViewSet):
@@ -69,6 +105,8 @@ class OrderViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
+        if not user.is_authenticated:
+            return Order.objects.none()
         if user.role == "farmer":
             return Order.objects.filter(items__product__farmer=user).distinct().prefetch_related("items")
         return Order.objects.filter(buyer=user).prefetch_related("items")
@@ -92,6 +130,8 @@ class OrderViewSet(viewsets.ModelViewSet):
         order = Order.objects.create(
             buyer=request.user,
             total_amount=total,
+            platform_fee=(total * Decimal("0.05")).quantize(Decimal("0.01")),
+            farmer_payout=total - (total * Decimal("0.05")).quantize(Decimal("0.01")),
             delivery_address=delivery_address,
             phone_number=phone_number,
         )

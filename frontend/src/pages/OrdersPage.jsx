@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import api from "../api/client";
 import MpesaCheckoutModal from "../components/MpesaCheckoutModal";
 import { useAuth } from "../context/AuthContext";
@@ -18,6 +18,7 @@ export default function OrdersPage() {
   const { user } = useAuth();
 
   const loadOrders = async () => {
+    if (!user) return;
     const { data } = await api.get("/orders/");
     setOrders(data);
   };
@@ -60,7 +61,7 @@ export default function OrdersPage() {
                 <div className="d-flex gap-2">
                   {user?.role === "buyer" && order.status === "pending_payment" && (
                     <button className="btn btn-success btn-sm" onClick={() => setPayOrder(order)}>
-                      Pay with M-Pesa
+                      Pay (M-Pesa / Airtel)
                     </button>
                   )}
                   {user?.role === "farmer" && (

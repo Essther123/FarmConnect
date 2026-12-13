@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/client";
 import MpesaCheckoutModal from "../components/MpesaCheckoutModal";
@@ -72,7 +72,7 @@ export default function CartPage() {
           <div className="col-md-4">
             <div className="card shadow-sm">
               <div className="card-body">
-                <h5 className="fw-bold">Checkout with M-Pesa</h5>
+                <h5 className="fw-bold">Checkout with M-Pesa / Airtel Money</h5>
                 <p className="fs-5 text-success fw-bold">
                   Total: KES {Number(cart.total_amount).toLocaleString()}
                 </p>
@@ -98,7 +98,7 @@ export default function CartPage() {
                     />
                   </div>
                   <button type="submit" className="btn btn-success w-100">
-                    Place Order & Pay via M-Pesa
+                    Place Order & Pay (M-Pesa / Airtel)
                   </button>
                 </form>
               </div>

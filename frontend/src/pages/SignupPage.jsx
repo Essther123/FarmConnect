@@ -1,166 +1,78 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import api, { getFriendlyError } from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import ProduceArt from "../components/ProduceArt";
 
 export default function SignupPage() {
-  const [form, setForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-    role: "buyer",
-    phone_number: "",
-    location: "",
-    farm_name: "",
-    bio: "",
-  });
-  const [profilePic, setProfilePic] = useState(null);
+  const [form, setForm] = useState({ username: "", email: "", password: "", role: "buyer", phone: "", location: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { signup } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     try {
-      const fd = new FormData();
-      Object.entries(form).forEach(([k, v]) => fd.append(k, v));
-      if (profilePic) fd.append("profile_picture", profilePic);
-      const user = await signup(fd);
-      navigate(user.role === "farmer" ? "/farmer" : "/");
-    } catch (err) {
-      setError(err.response?.data ? JSON.stringify(err.response.data) : "Signup failed.");
-    } finally {
-      setLoading(false);
-    }
+      await api.post("/auth/signup/", form);
+      if (typeof login === "function") {
+        await login(form.username, form.password);
+        navigate(form.role === "farmer" ? "/farmer" : "/");
+      } else { navigate("/login"); }
+    } catch (err) { setError(getFriendlyError(err)); }
+    finally { setLoading(false); }
   };
 
   return (
-    <div className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-lg-10">
-          <div className="agro-form-card row g-0">
-            <div
-              className="col-md-5 d-none d-md-flex flex-column justify-content-between p-4 text-white"
-              style={{
-                background:
-                  'linear-gradient(160deg, rgba(2,24,12,0.88), rgba(180,83,9,0.72)), url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80") center/cover',
-              }}
-            >
-              <div className="d-flex align-items-center gap-2">
-                <img src="/logo.svg" alt="AgroConnect" width="32" height="32" />
-                <span className="fw-bold fs-5">AgroConnect</span>
-              </div>
-              <div>
-                <h4 className="fw-bold">Join the Marketplace</h4>
-                <p className="small opacity-75 mb-0">
-                  Register as a Farmer/Vendor to sell produce with photos, or as a Buyer to shop with M-Pesa and AI.
-                </p>
-              </div>
+    <div className="container py-4 py-md-5">
+      <div className="row g-0 signup-shell mx-auto" style={{ maxWidth: 960 }}>
+        <div className="col-lg-5 signup-hero p-4 p-md-5 d-flex flex-column justify-content-between">
+          <div>
+            <div className="d-flex align-items-center gap-2 mb-4">
+              <ProduceArt name="leaf" size={28} />
+              <span className="fs-4 fw-bold font-display">FarmConnect</span>
             </div>
-
-            <div className="col-md-7 p-4 p-md-5">
-              <h3 className="fw-bold mb-1" style={{ color: "#032212" }}>Create Your Account</h3>
-              <p className="text-muted small mb-4">Choose your role and complete your profile</p>
-              {error && <div className="alert alert-danger py-2">{error}</div>}
-              <form onSubmit={handleSubmit}>
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Account Type</label>
-                    <select
-                      className="form-select agro-input"
-                      value={form.role}
-                      onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    >
-                      <option value="buyer">Buyer</option>
-                      <option value="farmer">Farmer / Seller / Vendor</option>
-                    </select>
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Username</label>
-                    <input
-                      type="text"
-                      className="form-control agro-input"
-                      value={form.username}
-                      onChange={(e) => setForm({ ...form, username: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Email</label>
-                    <input
-                      type="email"
-                      className="form-control agro-input"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      required
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Phone (M-Pesa: 2547XXXXXXXX)</label>
-                    <input
-                      type="text"
-                      className="form-control agro-input"
-                      value={form.phone_number}
-                      onChange={(e) => setForm({ ...form, phone_number: e.target.value })}
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Location (County / Town)</label>
-                    <input
-                      type="text"
-                      className="form-control agro-input"
-                      value={form.location}
-                      onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label fw-semibold small">Password</label>
-                    <input
-                      type="password"
-                      className="form-control agro-input"
-                      value={form.password}
-                      onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      required
-                    />
-                  </div>
-                  {form.role === "farmer" && (
-                    <>
-                      <div className="col-12">
-                        <label className="form-label fw-semibold small">Farm / Business Name</label>
-                        <input
-                          type="text"
-                          className="form-control agro-input"
-                          placeholder="e.g. Machakos Fresh Farms"
-                          value={form.farm_name}
-                          onChange={(e) => setForm({ ...form, farm_name: e.target.value })}
-                        />
-                      </div>
-                      <div className="col-12">
-                        <label className="form-label fw-semibold small">Profile Picture</label>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="form-control agro-input"
-                          onChange={(e) => setProfilePic(e.target.files[0])}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
-                <button type="submit" className="btn btn-agro-primary w-100 py-2 mt-4" disabled={loading}>
-                  {loading ? "Creating Account..." : "Sign Up"}
-                </button>
-              </form>
-              <p className="text-muted small mt-3 mb-0 text-center">
-                Already have an account?{" "}
-                <Link to="/login" className="fw-bold" style={{ color: "#b45309" }}>
-                  Login
-                </Link>
-              </p>
+            <h1 className="display-6 fw-bold font-display mb-3">Harvest to Table, Without Middlemen.</h1>
+            <p className="text-light opacity-75 mb-4">Join Kenyan farmers and buyers trading fresh produce with instant M-Pesa &amp; Airtel Money escrow.</p>
+            <div className="d-grid gap-3 small">
+              <div className="d-flex align-items-center gap-2"><ProduceArt name="shield" size={20} /><span>95% payout goes directly to farmers</span></div>
+              <div className="d-flex align-items-center gap-2"><ProduceArt name="phone" size={20} /><span>Instant M-Pesa STK &amp; Airtel Money</span></div>
+              <div className="d-flex align-items-center gap-2"><ProduceArt name="avocado" size={20} /><span>AI-powered market price comparisons</span></div>
             </div>
           </div>
+          <div className="d-flex gap-3 mt-4 pt-3 border-top border-light border-opacity-10 opacity-75">
+            <ProduceArt name="sukuma" size={26} /><ProduceArt name="ndizi" size={26} /><ProduceArt name="embe" size={26} /><ProduceArt name="maize" size={26} /><ProduceArt name="tomato" size={26} /><ProduceArt name="beans" size={26} />
+          </div>
+        </div>
+        <div className="col-lg-7 p-4 p-md-5 signup-form-panel">
+          <h2 className="fw-bold font-display mb-1">Create your account</h2>
+          <p className="signup-sub small mb-4">Choose how you want to use FarmConnect today.</p>
+          {error && <div className="alert alert-danger py-2 small">{error}</div>}
+          <form onSubmit={onSubmit} className="d-grid gap-3">
+            <div className="row g-2">
+              {[["buyer","basket","Buyer","Order fresh produce"],["farmer","maize","Farmer","Sell your harvest"]].map(([r, ic, title, sub]) => (
+                <div className="col-6" key={r}>
+                  <div className={`role-card d-flex align-items-center gap-2 ${form.role === r ? "active" : ""}`} onClick={() => setForm({ ...form, role: r })}>
+                    <ProduceArt name={ic} size={26} />
+                    <div><div className="fw-semibold small">{title}</div><div className="signup-sub" style={{ fontSize: "0.75rem" }}>{sub}</div></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="row g-2">
+              <div className="col-sm-6"><input className="form-control" placeholder="Username" required value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} /></div>
+              <div className="col-sm-6"><input type="email" className="form-control" placeholder="Email address" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
+            </div>
+            <div className="row g-2">
+              <div className="col-sm-6"><input className="form-control" placeholder="Phone (07xx / 01xx)" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
+              <div className="col-sm-6"><input className="form-control" placeholder="Location (e.g. Machakos)" required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></div>
+            </div>
+            <input type="password" className="form-control" placeholder="Create a strong password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+            <button className="btn signup-btn py-2 mt-1" disabled={loading}>{loading ? "Creating account..." : "Start with FarmConnect"}</button>
+          </form>
+          <p className="small signup-sub text-center mt-3 mb-0">Already have an account? <Link to="/login" className="fw-semibold text-warning text-decoration-none">Sign in</Link></p>
         </div>
       </div>
     </div>

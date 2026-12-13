@@ -1,3 +1,4 @@
+from orders.ussd import ussd_callback
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -8,7 +9,9 @@ urlpatterns = [
     path("api/auth/", include("accounts.urls")),
     path("api/products/", include("products.urls")),
     path("api/orders/", include("orders.urls")),
+    path("api/ussd/", ussd_callback),
     path("api/mpesa/", include("mpesa.urls")),
+    path("api/airtel/", include("airtel.urls")),
     path("api/ai/", include("ai_assistant.urls")),
 ]
 

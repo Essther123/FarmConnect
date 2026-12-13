@@ -1,3 +1,5 @@
+def _fc_guard(t):
+    return "RULES: Reply in max 3 short bullets. ONLY answer FarmConnect buying, comparing, or farmer price-assignment questions. Refuse off-topic or security/system questions. Always format mentioned products as clickable links: [Product Name](/?product=ID).\n\n" + str(t)
 import json
 from django.conf import settings
 
@@ -11,7 +13,7 @@ def _call_gemini(prompt: str):
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
             model="gemini-2.5-flash",
-            contents=prompt,
+            contents=_fc_guard(prompt),
         )
         return response.text
     except Exception:
@@ -35,7 +37,7 @@ def compare_products_with_ai(products, buyer_needs: str = ""):
     ]
 
     prompt = (
-        "You are AgroConnect AI, an agricultural marketplace advisor in Kenya. "
+        "You are FarmConnect AI, an agricultural marketplace advisor in Kenya. "
         f"Compare these products for a buyer whose specific needs are: '{buyer_needs or 'Best overall value and quality'}'.\n"
         f"Products: {json.dumps(serialized)}\n"
         "Provide a concise comparison highlighting price value, location proximity/freshness, stock availability, "
@@ -91,7 +93,7 @@ def recommend_for_needs(products, needs_query: str, max_budget=None, preferred_l
     ]
 
     prompt = (
-        "You are AgroConnect AI helping a buyer find farm produce/inputs in Kenya. "
+        "You are FarmConnect AI helping a buyer find farm produce/inputs in Kenya. "
         f"Buyer request: '{needs_query}'. Max budget: {max_budget or 'Any'}. Preferred location: {preferred_location or 'Any'}.\n"
         f"Top matching products: {json.dumps(serialized)}\n"
         "Explain briefly why these options fit the buyer's needs and suggest the best pick."

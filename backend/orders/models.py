@@ -48,6 +48,8 @@ class Order(models.Model):
     )
     status = models.CharField(max_length=25, choices=Status.choices, default=Status.PENDING_PAYMENT)
     total_amount = models.DecimalField(max_digits=12, decimal_places=2)
+    platform_fee = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    farmer_payout = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     delivery_address = models.CharField(max_length=255)
     phone_number = models.CharField(max_length=20)
     mpesa_receipt_number = models.CharField(max_length=50, blank=True)

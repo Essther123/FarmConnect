@@ -1,10 +1,12 @@
+import AiAnswerBox from "../components/AiAnswerBox";
+import FarmerMarketAI from "../components/FarmerMarketAI";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
-export default function AiAssistantPage() {
+function BuyerAiAssistant() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -151,9 +153,7 @@ export default function AiAssistantPage() {
 
               {recommendResult && (
                 <div className="mt-4">
-                  <div className="alert alert-success border-0 shadow-sm">
-                    {recommendResult.recommendation}
-                  </div>
+                  <AiAnswerBox text={recommendResult.recommendation} />
                   <div className="list-group">
                     {recommendResult.matches.map((m) => (
                       <div
@@ -241,7 +241,7 @@ export default function AiAssistantPage() {
 
               {compareResult && (
                 <div className="mt-4">
-                  <div className="alert alert-info border-0 shadow-sm">{compareResult.analysis}</div>
+                  <AiAnswerBox text={compareResult.analysis} />
                 </div>
               )}
             </div>
@@ -250,4 +250,10 @@ export default function AiAssistantPage() {
       </div>
     </div>
   );
+}
+
+export default function AiAssistantPage() {
+  const { user } = useAuth();
+  if (user?.role === "farmer") return <FarmerMarketAI user={user} />;
+  return <BuyerAiAssistant />;
 }

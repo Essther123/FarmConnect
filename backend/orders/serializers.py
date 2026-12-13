@@ -32,6 +32,25 @@ class OrderItemSerializer(serializers.ModelSerializer):
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
     buyer_name = serializers.CharField(source="buyer.username", read_only=True)
+    buyer_detail = serializers.SerializerMethodField()
+
+    def get_buyer_detail(self, obj):
+        b = obj.buyer
+        req = self.context.get("request")
+        pic = None
+        if b.profile_picture:
+            pic = req.build_absolute_uri(b.profile_picture.url) if req else b.profile_picture.url
+        return {
+            "id": b.id,
+            "username": b.username,
+            "first_name": b.first_name,
+            "last_name": b.last_name,
+            "email": b.email,
+            "phone_number": b.phone_number,
+            "location": b.location,
+            "bio": b.bio,
+            "profile_picture": pic,
+        }
 
     class Meta:
         model = Order
@@ -39,8 +58,11 @@ class OrderSerializer(serializers.ModelSerializer):
             "id",
             "buyer",
             "buyer_name",
+            "buyer_detail",
             "status",
             "total_amount",
+            "platform_fee",
+            "farmer_payout",
             "delivery_address",
             "phone_number",
             "mpesa_receipt_number",
@@ -48,4 +70,4 @@ class OrderSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         )
-        read_only_fields = ("id", "buyer", "total_amount", "mpesa_receipt_number", "created_at", "updated_at")
+        read_only_fields = ("id", "buyer", "total_amount", "platform_fee", "farmer_payout", "mpesa_receipt_number", "created_at", "updated_at")
