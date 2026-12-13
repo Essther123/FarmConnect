@@ -325,3 +325,14 @@ body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
 
 [data-theme="light"] .agro-navbar .btn-outline-warning { color: #fbbf24 !important; border-color: #fbbf24 !important; }
 [data-theme="light"] .agro-navbar .btn-outline-warning:hover { color: #0a2e1d !important; background: #fbbf24 !important; }
+
+main { position: relative; z-index: 2; }
+.agro-footer { position: relative; z-index: 1 !important; }
+.modal, [role="dialog"] { z-index: 2000 !important; }
+.modal-content { background: #1c3329 !important; color: #f8fafc !important; border: 1px solid rgba(251,191,36,0.35) !important; }
+.modal-content .btn-close { filter: invert(1); }
+.modal-content .btn-outline-secondary, .modal-content .btn-secondary { color: #e2e8f0 !important; border-color: rgba(148,163,184,0.45) !important; }
+.text-success { color: #34d399 !important; }
+[data-theme="light"] .modal-content { background: #ffffff !important; color: #0f172a !important; }
+[data-theme="light"] .modal-content .btn-close { filter: none; }
+[data-theme="light"] .text-success { color: #15803d !important; }
