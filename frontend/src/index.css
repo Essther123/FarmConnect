@@ -336,3 +336,7 @@ main { position: relative; z-index: 2; }
 [data-theme="light"] .modal-content { background: #ffffff !important; color: #0f172a !important; }
 [data-theme="light"] .modal-content .btn-close { filter: none; }
 [data-theme="light"] .text-success { color: #15803d !important; }
+
+:root:not([data-theme="light"]) .card div[style*="background"], :root:not([data-theme="light"]) .card .bg-light, :root:not([data-theme="light"]) .card .bg-white { background: rgba(255,255,255,0.08) !important; color: #f8fafc !important; }
+:root:not([data-theme="light"]) .card .btn-outline-dark, :root:not([data-theme="light"]) .card .btn-outline-secondary, :root:not([data-theme="light"]) .card .btn-light { color: #e2e8f0 !important; border-color: rgba(148,163,184,0.45) !important; background: transparent !important; }
+:root:not([data-theme="light"]) .card .text-success, :root:not([data-theme="light"]) .card .fw-bold[style*="color"] { color: #34d399 !important; }
